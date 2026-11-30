@@ -1630,7 +1630,7 @@ SBE 服务器端/客户端 来确定 SBE 消息的长度和保证在反序列化
 
 #### MarketDataIncrementalDepth
 
-- FIX SBE 深度更新速度：20 毫秒
+- FIX SBE 深度更新速度：10 毫秒
 - FIX 模式中可用的 `MDUpdateAction` 字段在 FIX SBE 中被省略，因为其值可能源自 `MDEntrySize`。
   - 当 `MDEntrySize` 未设置（`NullVal`）时，`MDUpdateAction` 为 `DELETE`。
   - 当 `MDEntrySize` 已设置时：

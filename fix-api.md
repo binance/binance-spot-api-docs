@@ -1714,7 +1714,7 @@ Decimal encoding:
 
 #### MarketDataIncrementalDepth
 
-- FIX SBE depth update speed: 20ms
+- FIX SBE depth update speed: 10ms
 - The `MDUpdateAction` field available in the FIX schema is omitted in FIX SBE as its value may be
   derived from `MDEntrySize`.
   - When `MDEntrySize` is unset (`NullVal`), `MDUpdateAction` is `DELETE`.

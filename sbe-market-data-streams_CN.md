@@ -117,7 +117,7 @@ T2），则会丢弃时间 T1 的事件，系统只会发送时间 T2 的事件�
 
 **Stream 名称**: \<symbol\>@depth
 
-**更新速度:** 20ms
+**更新速度:** 10ms
 
 <a id="partial-book-depth-streams"></a>
 

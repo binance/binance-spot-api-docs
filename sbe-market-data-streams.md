@@ -120,7 +120,7 @@ local order book.
 
 **Stream Name**: \<symbol\>@depth
 
-**Update Speed:** 20ms
+**Update Speed:** 10ms
 
 ### Partial Book Depth Streams
 
