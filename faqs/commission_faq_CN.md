@@ -1,22 +1,31 @@
+<a id="commission-rates"></a>
+
 # 佣金率
 
 **免责声明：**
 
-* 本文所用的佣金和价格都是虚构的，并不代表现实交易中的设置。
-* 本内容只适用于现货交易所。
+- 本文所用的佣金和价格都是虚构的，并不代表现实交易中的设置。
+- 本内容只适用于现货交易所。
+
+<a id="what-are-commission-rates"></a>
 
 ### 什么是佣金率？
 
 这些比率是用来决定当您的任何金额订单成交后，您所需要支付的佣金金额数目。
 
+<a id="what-are-the-different-types-of-rates"></a>
+
 ### 佣金率有哪些不同的类型？
 
 有以下3种类型：
-* 标准佣金（`standardCommission`） - 来自订单的标准交易佣金率。
-* 税务佣金（`taxCommission`） - 来自订单的税费佣金率。
-* 特殊佣金（`specialCommission`） - 在特定情况下，将会被收取的额外佣金。
+
+- 标准佣金（`standardCommission`） - 来自订单的标准交易佣金率。
+- 税务佣金（`taxCommission`） - 来自订单的税费佣金率。
+- 特殊佣金（`specialCommission`） - 在特定情况下，将会被收取的额外佣金。
 
 标准佣金率可能会被降低，具体情况取决于特定交易对的促销活动、可适用的折扣等。
+
+<a id="how-do-i-know-what-the-commission-rates-are"></a>
 
 ### 我怎么才能知道佣金率是多少？
 
@@ -29,10 +38,12 @@ WebSocket API: `account.commission`
 您也可以通过在测试订单请求中使用 `computeCommissionRates` 来找出订单交易的佣金比率。
 
 <a id="test-order-diferences"></a>
+
+<a id="what-is-the-difference-between-the-response-sending-a-test-order-with-computecommissionrates-vs-the-response-from-querying-commission-rates"></a>
+
 ### 在发送测试订单中使用`computeCommissionRates`得到的响应与查询佣金率的响应之间有什么不同？
 
 使用 `computeCommissionRates` 的测试订单会返回该特定订单的详细佣金率：
-
 
 ```json
 {
@@ -56,6 +67,7 @@ WebSocket API: `account.commission`
   }
 }
 ```
+
 注意：因为买方/卖方佣金已根据订单方向计算在内，所以买方/卖方佣金不会被单独显示出来。
 
 相反，查询佣金率的响应则提供了针对于您的帐户中该交易对的当前佣金率。
@@ -90,6 +102,7 @@ WebSocket API: `account.commission`
 }
 ```
 
+<a id="how-is-the-commission-calculated"></a>
 
 ### 佣金是怎么计算的？
 
@@ -127,20 +140,21 @@ WebSocket API: `account.commission`
 
 如果您使用了下列参数来下一个订单，该订单立即执行并通过一次交易就全部成交：
 
-|参数      | 取值 |
-|---      | ---  |
-|symbol   |BTCUSDT|
-|price    |35,000|
-|quantity |0.49975|
-|side     |SELL   |
-|type     |MARKET |
+| 参数     | 取值    |
+| -------- | ------- |
+| symbol   | BTCUSDT |
+| price    | 35,000  |
+| quantity | 0.49975 |
+| side     | SELL    |
+| type     | MARKET  |
 
 由于您卖出了 `BTC` 来换取 `USDT` ，佣金将以 `USDT` 或 `BNB` 形式支付。
 
 在计算标准佣金（`standard commission`）时，所接收的金额会与费率之和相乘。
 
-由于此订单在`卖方` （`SELL`）一侧，所接收的金额是`名义价值` （`notional value`）。 对于`买方` （`BUY`）一侧的订单，所接收的金额则是`数量` （`quantity`）。
-因为订单类型为`市价` （`MARKET`）的关系，使得此订单成为交易的`吃单方` （`taker`）。
+由于此订单在`卖方` （`SELL`）一侧，所接收的金额是`名义价值` （`notional value`）。 对于`买方`
+（`BUY`）一侧的订单，所接收的金额则是`数量` （`quantity`）。因为订单类型为`市价`
+（`MARKET`）的关系，使得此订单成为交易的`吃单方` （`taker`）。
 
 ```
 标准佣金 = 名义价值 * (taker + seller)

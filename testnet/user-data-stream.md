@@ -1,8 +1,8 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [General WSS information](#general-wss-information)
+- [User Data Streams for Binance Spot TESTNET](#user-data-streams-for-binance-spot-testnet)
+  - [General information](#general-information)
   - [User Data Stream Events](#user-data-stream-events)
     - [Account Update](#account-update)
     - [Balance Update](#balance-update)
@@ -10,7 +10,7 @@
       - [Conditional Fields in Execution Report](#conditional-fields-in-execution-report)
       - [Order Reject Reason](#order-reject-reason)
       - [Execution types](#execution-types)
-    - [Listen Key Expired](#listen-key-expired)
+      - [Order Expiry Reason](#order-expiry-reason)
     - [Event Stream Terminated](#event-stream-terminated)
     - [External Lock Update](#external-lock-update)
 
@@ -18,99 +18,137 @@
 
 # User Data Streams for Binance Spot TESTNET
 
-**Last Updated: 2025-08-05**
+## General information
 
-# General WSS information
-
-* There are currently two ways to subscribe to the User Data Stream:
-  * **[Preferred]** Subscribing directly through the [WebSocket API](web-socket-api.md#user-data-stream-subscribe) using an API Key.
-  * **[Deprecated]** Generating a **listen key** using [the REST API](rest-api.md#user-data-stream-requests) or [the WebSocket API](web-socket-api.md#user-data-stream-requests) and using it to listen on **stream.binance.com**
-* Both sources will push all events related to your account **in real-time**.
-* How to use a listen key on **stream.testnet.binance.vision**:
-  * The base endpoint is: **wss://stream.testnet.binance.vision:9443** or **wss://stream.testnet.binance.vision:443**.
-  * A single connection to **stream.binance.com** is only valid for 24 hours; expect to be disconnected at the 24 hour mark.
-  * User Data Streams are accessed at **/ws/\<listenKey\>** or **/stream?streams=\<listenKey\>**
-  * All time and timestamp related fields in the JSON payload are **milliseconds by default**. To receive the information in microseconds, please add the parameter `timeUnit=MICROSECOND` or `timeUnit=microsecond` in the connection URL.
-    * For example `/ws/<listenKey>?timeUnit=MICROSECOND`
+- Subscribe via the
+  [WebSocket API](web-socket-api.md#subscribe-to-user-data-stream-user_stream)
+  using an API Key.
+- Both [SBE](../faqs/sbe_faq.md) and JSON output are supported.
+- Account events are pushed in **real-time**.
+- All timestamps in JSON payloads are in **milliseconds by default**.
+- Events may contain non-ASCII characters encoded in UTF-8 if you own or trade any assets or symbols
+  whose names contain non-ASCII characters.
+- You can also filter specific events. Please see
+  [User Data Stream Subscription Filters](web-socket-api.md#user-data-stream-subscription-filters)
+  for more information
 
 ## User Data Stream Events
+
 ### Account Update
 
-`outboundAccountPosition` is sent any time an account balance has changed and contains the assets that were possibly changed by the event that generated the balance change.
+`outboundAccountPosition` is sent any time an account balance has changed and contains the assets
+that were possibly changed by the event that generated the balance change.
 
 ```javascript
 {
-  "e": "outboundAccountPosition", // Event type
-  "E": 1564034571105,             // Event Time
-  "u": 1564034571073,             // Time of last account update
-  "B": [                          // Balances Array
-    {
-      "a": "ETH",                 // Asset
-      "f": "10000.000000",        // Free
-      "l": "0.000000"             // Locked
-    }
-  ]
+  "subscriptionId": 0,
+  "event": {
+    "e": "outboundAccountPosition", // Event type
+    "E": 1564034571105,             // Event Time
+    "u": 1564034571073,             // Time of last account update
+    "B":                            // Balances Array
+    [
+      {
+        "a": "ETH",                 // Asset
+        "f": "10000.000000",        // Free
+        "l": "0.000000"             // Locked
+      }
+    ]
+  }
 }
 ```
 
 ### Balance Update
 
 Balance Update occurs during the following:
-* Deposits or withdrawals from the account
-* Transfer of funds between accounts (e.g. Spot to Margin)
+
+- Deposits or withdrawals from the account
+- Transfer of funds between accounts (e.g. Spot to Margin)
 
 **Payload**
+
 ```javascript
 {
-  "e": "balanceUpdate",         // Event Type
-  "E": 1573200697110,           // Event Time
-  "a": "BTC",                   // Asset
-  "d": "100.00000000",          // Balance Delta
-  "T": 1573200697068            // Clear Time
+  "subscriptionId": 0,
+  "event": {
+    "e": "balanceUpdate",         // Event Type
+    "E": 1573200697110,           // Event Time
+    "a": "BTC",                   // Asset
+    "d": "100.00000000",          // Balance Delta
+    "T": 1573200697068            // Clear Time
+  }
 }
 ```
 
 ### Order Update
+
 Orders are updated with the `executionReport` event.
 
 **Payload:**
+
 ```javascript
 {
-  "e": "executionReport",        // Event type
-  "E": 1499405658658,            // Event time
-  "s": "ETHBTC",                 // Symbol
-  "c": "mUvoqJxFIILMdfAW5iGSOW", // Client order ID
-  "S": "BUY",                    // Side
-  "o": "LIMIT",                  // Order type
-  "f": "GTC",                    // Time in force
-  "q": "1.00000000",             // Order quantity
-  "p": "0.10264410",             // Order price
-  "P": "0.00000000",             // Stop price
-  "F": "0.00000000",             // Iceberg quantity
-  "g": -1,                       // OrderListId
-  "C": "",                       // Original client order ID; This is the ID of the order being canceled
-  "x": "NEW",                    // Current execution type
-  "X": "NEW",                    // Current order status
-  "r": "NONE",                   // Order reject reason; Please see Order Reject Reason (below) for more information.
-  "i": 4293153,                  // Order ID
-  "l": "0.00000000",             // Last executed quantity
-  "z": "0.00000000",             // Cumulative filled quantity
-  "L": "0.00000000",             // Last executed price
-  "n": "0",                      // Commission amount
-  "N": null,                     // Commission asset
-  "T": 1499405658657,            // Transaction time
-  "t": -1,                       // Trade ID
-  "v": 3,                        // Prevented Match Id; This is only visible if the order expired due to STP
-  "I": 8641984,                  // Execution Id
-  "w": true,                     // Is the order on the book?
-  "m": false,                    // Is this trade the maker side?
-  "M": false,                    // Ignore
-  "O": 1499405658657,            // Order creation time
-  "Z": "0.00000000",             // Cumulative quote asset transacted quantity
-  "Y": "0.00000000",             // Last quote asset transacted quantity (i.e. lastPrice * lastQty)
-  "Q": "0.00000000",             // Quote Order Quantity
-  "W": 1499405658657,            // Working Time; This is only visible if the order has been placed on the book.
-  "V": "NONE"                    // SelfTradePreventionMode
+  "subscriptionId": 0,
+  "event": {
+    "e": "executionReport",         // Event type
+    "E": 1499405658658,             // Event time
+    "s": "ETHBTC",                  // Symbol
+    "c": "mUvoqJxFIILMdfAW5iGSOW",  // Client order ID
+    "S": "BUY",                     // Side
+    "o": "LIMIT",                   // Order type
+    "f": "GTC",                     // Time in force
+    "q": "1.00000000",              // Order quantity
+    "p": "0.10264410",              // Order price
+    "P": "0.00000000",              // Stop price
+    "F": "0.00000000",              // Iceberg quantity
+    "g": -1,                        // OrderListId
+    "C": "",                        // Original client order ID; This is the ID of the order being canceled
+    "x": "NEW",                     // Current execution type
+    "X": "NEW",                     // Current order status
+    "r": "NONE",                    // Order reject reason; Please see Order Reject Reason (below) for more information.
+    "i": 4293153,                   // Order ID
+    "l": "0.00000000",              // Last executed quantity
+    "z": "0.00000000",              // Cumulative filled quantity
+    "L": "0.00000000",              // Last executed price
+    "n": "0",                       // Commission amount
+    "N": null,                      // Commission asset
+    "T": 1499405658657,             // Transaction time
+    "t": -1,                        // Trade ID
+    "v": 3,                         // Prevented Match Id; This is only visible if the order expired due to STP
+    "I": 8641984,                   // Execution Id
+    "w": true,                      // Is the order on the book?
+    "m": false,                     // Is this trade the maker side?
+    "M": false,                     // Ignore
+    "O": 1499405658657,             // Order creation time
+    "Z": "0.00000000",              // Cumulative quote asset transacted quantity
+    "Y": "0.00000000",              // Last quote asset transacted quantity (i.e. lastPrice * lastQty)
+    "Q": "0.00000000",              // Quote Order Quantity
+    "W": 1499405658657,             // Working Time; This is only visible if the order has been placed on the book.
+    "V": "NONE",                    // SelfTradePreventionMode
+    "d": 4,                         // Trailing Delta
+    "D": 1668680518494,             // Trailing Time
+    "j": 1,                         // Strategy Id
+    "J": 1000000,                   // Strategy Type
+    "A": "3.000000",                // Prevented Quantity
+    "B": "3.000000",                // Last Prevented Quantity
+    "u": 1,                         // Trade Group Id
+    "U": 37,                        // Counter Order Id
+    "Cs": "BTCUSDT",                // Counter Symbol
+    "pl": "2.123456",               // Prevented Execution Quantity
+    "pL": "0.10000001",             // Prevented Execution Price
+    "pY": "0.21234562",             // Prevented Execution Quote Qty
+    "Qq": "90.00000000",            // Quote Notional Limit. Appears only if the order was placed with a quote notional limit.
+    "eV": "DECREMENT",              // Effective Self Trade Prevention Mode. Appears on prevented-match reports when the applied STP mode differs from the order's `selfTradePreventionMode`. Values: `EXPIRE_MAKER`, `EXPIRE_BOTH`, `DECREMENT`.
+    "b": "ONE_PARTY_TRADE_REPORT",  // Match Type
+    "a": 1234,                      // Allocation ID
+    "k": "SOR",                     // Working Floor
+    "uS": true,                     // UsedSor
+    "gP": "PRIMARY_PEG",            // Pegged Price Type
+    "gOT": "PRICE_LEVEL",           // Pegged Offset Type
+    "gOV": 5,                       // Pegged Offset Value
+    "gp": "1.00000000",             // Pegged Price
+    "eR": "INSUFFICIENT_LIQUIDITY"  // Expiry Reason. Appears when the order has expired.
+  }
 }
 ```
 
@@ -120,7 +158,8 @@ Orders are updated with the `executionReport` event.
 
 These are fields that appear in the payload only if certain conditions are met.
 
-For additional information on these parameters, please refer to the [Spot Glossary](./faqs/spot_glossary.md).
+For additional information on these parameters, please refer to the
+[Spot Glossary](../faqs/spot_glossary.md).
 
 <table>
   <tr>
@@ -159,7 +198,7 @@ For additional information on these parameters, please refer to the [Spot Glossa
     <td><code>"v": 3</code></td>
   </tr>
   <tr>
-    <td><code>A</code>
+    <td><code>A</code></td>
     <td>Prevented Quantity</td>
     <td><code>"A":"3.000000"</code></td>
   </tr>
@@ -199,6 +238,18 @@ For additional information on these parameters, please refer to the [Spot Glossa
     <td><code>"pY":"0.21234562"</code></td>
   </tr>
   <tr>
+    <td><code>Qq</code></td>
+    <td>Quote Notional Limit</td>
+    <td>Appears only if the order was placed with a quote notional limit.</td>
+    <td><code>"Qq":"90.00000000"</code></td>
+  </tr>
+  <tr>
+    <td><code>eV</code></td>
+    <td>Effective Self Trade Prevention Mode</td>
+    <td>Appears on prevented-match reports when the applied STP mode differs from the order's <code>selfTradePreventionMode</code>. Values: <code>EXPIRE_MAKER</code>, <code>EXPIRE_BOTH</code>, <code>DECREMENT</code>.</td>
+    <td><code>"eV": "DECREMENT"</code></td>
+  </tr>
+  <tr>
     <td><code>W</code></td>
     <td>Working Time</td>
     <td>Appears when the order is working on the book</td>
@@ -225,7 +276,7 @@ For additional information on these parameters, please refer to the [Spot Glossa
     <td><code>uS</code></td>
     <td>UsedSor</td>
     <td>Appears for orders that used SOR</td>
-    <td><code>"uS":true</code></td>
+    <td><code>"uS": true</code></td>
   </tr>
    <tr>
       <td><code>gP</code></td>
@@ -248,90 +299,95 @@ For additional information on these parameters, please refer to the [Spot Glossa
       <td>Pegged Price</td>
       <td><code>"gp": "1.00000000"</code></td>
    </tr>
+   <tr>
+      <td><code>eR</code></td>
+      <td>Expiry Reason</td>
+      <td>Appears when the order has expired.</td>
+      <td><code>"eR": "INSUFFICIENT_LIQUIDITY"</code></td>
+   </tr>
 </table>
 
 #### Order Reject Reason
 
-For additional details, look up the Error Message in the [Errors](errors.md#other-errors) documentation.
+For additional details, look up the Error Message in the
+[Errors](errors.md#messages-for--1010-error_msg_received--2010-new_order_rejected--2011-cancel_rejected-and--2038-order_amend_rejected)
+documentation.
 
-|Rejection Reason (`r`)| Error Message|
-|---             | ---          |
-|`NONE`           | N/A (i.e. The order was not rejected.)|
-|`INSUFFICIENT_BALANCES`|"Account has insufficient balance for requested action."|
-|`STOP_PRICE_WOULD_TRIGGER_IMMEDIATELY`|"Order would trigger immediately."|
-|`WOULD_MATCH_IMMEDIATELY`|"Order would immediately match and take."|
-|`OCO_BAD_PRICES`|"The relationship of the prices for the orders is not correct."|
+| Rejection Reason (`r`)                 | Error Message                                                   |
+| -------------------------------------- | --------------------------------------------------------------- |
+| `NONE`                                 | N/A (i.e. The order was not rejected.)                          |
+| `INSUFFICIENT_BALANCES`                | "Account has insufficient balance for requested action."        |
+| `STOP_PRICE_WOULD_TRIGGER_IMMEDIATELY` | "Order would trigger immediately."                              |
+| `WOULD_MATCH_IMMEDIATELY`              | "Order would immediately match and take."                       |
+| `OCO_BAD_PRICES`                       | "The relationship of the prices for the orders is not correct." |
 
-If the order is an order list, an event named `ListStatus` will be sent in addition to the `executionReport` event.
+If the order is an order list, an event named `ListStatus` will be sent in addition to the
+`executionReport` event.
 
 **Payload**
+
 ```javascript
 {
-  "e": "listStatus",                // Event Type
-  "E": 1564035303637,               // Event Time
-  "s": "ETHBTC",                    // Symbol
-  "g": 2,                           // OrderListId
-  "c": "OCO",                       // Contingency Type
-  "l": "EXEC_STARTED",              // List Status Type
-  "L": "EXECUTING",                 // List Order Status
-  "r": "NONE",                      // List Reject Reason
-  "C": "F4QN4G8DlFATFlIUQ0cjdD",    // List Client Order ID
-  "T": 1564035303625,               // Transaction Time
-  "O": [                            // An array of objects
-    {
-      "s": "ETHBTC",                // Symbol
-      "i": 17,                      // OrderId
-      "c": "AJYsMjErWJesZvqlJCTUgL" // ClientOrderId
-    },
-    {
-      "s": "ETHBTC",
-      "i": 18,
-      "c": "bfYPSQdLoqAJeNrOr9adzq"
-    }
-  ]
+  "subscriptionId": 0,
+  "event": {
+    "e": "listStatus",                 // Event Type
+    "E": 1564035303637,                // Event Time
+    "s": "ETHBTC",                     // Symbol
+    "g": 2,                            // OrderListId
+    "c": "OCO",                        // Contingency Type
+    "l": "EXEC_STARTED",               // List Status Type
+    "L": "EXECUTING",                  // List Order Status
+    "r": "NONE",                       // List Reject Reason
+    "C": "F4QN4G8DlFATFlIUQ0cjdD",     // List Client Order ID
+    "T": 1564035303625,                // Transaction Time
+    "O":                               // An array of objects
+    [
+      {
+        "s": "ETHBTC",                 // Symbol
+        "i": 17,                       // OrderId
+        "c": "AJYsMjErWJesZvqlJCTUgL"  // ClientOrderId
+      },
+      {
+        "s": "ETHBTC",
+        "i": 18,
+        "c": "bfYPSQdLoqAJeNrOr9adzq"
+      }
+    ]
+  }
 }
 ```
 
 #### Execution types
 
-* `NEW` - The order has been accepted into the engine.
-* `CANCELED` - The order has been canceled by the user.
-* `REPLACED` - The order has been amended.
-* `REJECTED` - The order has been rejected and was not processed. (e.g. Cancel Replace orders where the new order placement was rejected even if the cancel request succeeded.)
-* `TRADE` - Part of the order or all of the order's quantity has filled.
-* `EXPIRED` - The order was canceled according to the order type's rules (e.g. LIMIT FOK orders with no fill, LIMIT IOC or MARKET orders that partially fill) or by the exchange, (e.g. orders canceled during liquidation, orders canceled during maintenance).
-* `TRADE_PREVENTION` - The order has expired due to STP.
+See [Execution types](enums.md#execution-types) on the Enums page for what each
+`x` / `X` value means.
+
+<a id="order-expiry-reason"></a>
+
+#### Order Expiry Reason
+
+See [Expiry Reasons](enums.md#expiry-reasons) on the Enums page for what each
+`eR` value means.
 
 Check the [Enums Documentation](enums.md) for more relevant enum definitions.
 
-### Listen Key Expired
-
-This event is sent when the listen key expires.
-
-No more events will be sent after this until a new `listenKey` is created.
-
-This event will not be pushed when the stream is closed normally.
-
-**Payload:**
-
-```javascript
-{
-  "e": "listenKeyExpired",  // Event type
-  "E": "1699596037418",     // Event time
-  "listenKey": "OfYGbUzi3PraNagEkdKuFwUHn48brFsItTdsuiIXrucEvD0rhRXZ7I6URWfE8YE8"
-}
-```
-
 ### Event Stream Terminated
 
-This event appears only for WebSocket API.
+`eventStreamTerminated` is sent when:
 
-`eventStreamTerminated` is sent when the User Data Stream is stopped. For example, after you send a `userDataStream.unsubscribe` request, or a `session.logout` request.
+- [A listen token subscription](https://developers.binance.com/en/docs/products/margin-trading/listen-token-data-stream#websocket-api-method--userdatastreamsubscribelistentoken)
+  expires due to token expiration.
+- A [logon subscription](web-socket-api.md#session-logon) ends after sending
+  [`session.logout`](web-socket-api.md#log-out-of-the-session) method.
+- The subscription is stopped via the
+  [`userDataStream.unsubscribe`](web-socket-api.md#unsubscribe-from-user-data-stream)
+  method.
 
 **Payload:**
 
 ```javascript
 {
+  "subscriptionId": 0,
   "event": {
     "e": "eventStreamTerminated", // Event Type
     "E": 1728973001334            // Event Time
@@ -341,16 +397,20 @@ This event appears only for WebSocket API.
 
 ### External Lock Update
 
-`externalLockUpdate` is sent when part of your spot wallet balance is locked/unlocked by an external system, for example when used as margin collateral.
+`externalLockUpdate` is sent when part of your spot wallet balance is locked/unlocked by an external
+system, for example when used as margin collateral.
 
 **Payload:**
 
 ```javascript
 {
-  "e": "externalLockUpdate",  // Event Type
-  "E": 1581557507324,         // Event Time
-  "a": "NEO",                 // Asset
-  "d": "10.00000000",         // Delta
-  "T": 1581557507268          // Transaction Time
+  "subscriptionId": 0,
+  "event": {
+    "e": "externalLockUpdate",   // Event Type
+    "E": 1581557507324,          // Event Time
+    "a": "NEO",                  // Asset
+    "d": "10.00000000",          // Delta
+    "T": 1581557507268           // Transaction Time
+  }
 }
 ```

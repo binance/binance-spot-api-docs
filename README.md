@@ -17,8 +17,9 @@ Name | Description
 [user-data-stream.md](./user-data-stream.md)      | Spot User Data WebSocket streams
 [sbe_schemas](./sbe/schemas/)   | Spot Simple Binary Encoding (SBE) schemas
 [testnet](./testnet/)           | API docs for features available only on SPOT Testnet
-&#x0020; |
-[Margin Trading](https://developers.binance.com/docs/margin_trading) | Details on Margin Trading
+[demo-mode](./demo-mode/) | Page regarding Demo Mode
+ &#x0020; |
+[Margin Trading](https://developers.binance.com/en/docs/products/margin-trading/general-info) | Details on Margin Trading
 [Derivative UM Futures](https://developers.binance.com/docs/derivatives/usds-margined-futures/general-info) | Details on Derivative UM Futures (`/fapi`)
 [Derivative CM Futures](https://developers.binance.com/docs/derivatives/coin-margined-futures/general-info) | Details on Derivative CM Futures (`/dapi`)
 [Derivative Options](https://developers.binance.com/docs/derivatives/option/general-info) | Details on Derivative European Options (`/eapi`)
@@ -32,7 +33,7 @@ Name | Description
 [Mining](https://developers.binance.com/docs/mining) |Details on Mining
 [Algo Trading](https://developers.binance.com/docs/algo) |Details on Algo Trading
 [Copy Trading](https://developers.binance.com/docs/copy_trading) |Details on Copy Trading
-[Porfolio Margin Pro](https://developers.binance.com/docs/derivatives/portfolio-margin-pro/general-info) |Details on Portfolio Margin Pro
+[Portfolio Margin Pro](https://developers.binance.com/docs/derivatives/portfolio-margin-pro/general-info) |Details on Portfolio Margin Pro
 [Fiat](https://developers.binance.com/docs/fiat) |Details on Fiat|
 [C2C](https://developers.binance.com/docs/c2c) |Details on C2C|
 [VIP Loan](https://developers.binance.com/docs/vip_loan) |Details on VIP Loan
@@ -47,8 +48,9 @@ Name | Description
 
 Name | Description
 ------------ | ------------
+[api_key_types](./faqs/api_key_types.md) | API Key Types
 [spot_glossary](./faqs/spot_glossary.md) | Definition of terms used in the API
-[commissions_faq](./faqs/commissions_faq.md) | Explaining commission calculations on the API
+[commission_faq](./faqs/commission_faq.md) | Explaining commission calculations on the API
 [trailing-stop-faq](./faqs/trailing-stop-faq.md)   | Detailed Information on the behavior of Trailing Stops on the API
 [stp_faq](./faqs/stp_faq.md) | Detailed Information on the behavior of Self Trade Prevention (aka STP) on the API
 [market_orders_faq](./faqs/market_orders_faq.md)| Detailed information on the behavior of Market Orders
@@ -56,7 +58,9 @@ Name | Description
 [sor_faq](./faqs/sor_faq.md) | Smart Order Routing (SOR)
 [order_count_decrement](./faqs/order_count_decrement.md) | Updates to the Spot Order Count Limit Rules.
 [order_amend_keep_priority](./faqs/order_amend_keep_priority.md) | Detailed Information on the behavior of Order Amend Keep Priority
+[pegged_orders](./faqs/pegged_orders.md) | Detailed Information on Pegged Orders
 [sbe_faq](./faqs/sbe_faq.md) | Information on the implementation of Simple Binary Encoding (SBE) on the API
+[price_range_execution_rules](./faqs/price_range_execution_rules.md) | Information on Price Range Execution Rules
 
 ### Change log
 
@@ -89,9 +93,9 @@ Please refer to [CHANGELOG](./CHANGELOG.md) for latest changes on our APIs and S
 ### Contact Us
 
 * [Binance API Telegram Group](https://t.me/binance_api_english)
-    * For any questions regarding sudden drop in performance with the API and/or Websockets.
+    * For any questions regarding sudden drop in performance with the API and/or WebSockets.
     * For any general questions about the API not covered in the documentation.
 * [Binance Developers](https://dev.binance.vision/)
-    * For any questions/help regarding code implementation with API and/or Websockets.
+    * For any questions/help regarding code implementation with API and/or WebSockets.
 * [Binance Customer Support](https://www.binance.com/en/support-center)
     * For cases such as missing funds, help with 2FA, etc.

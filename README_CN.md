@@ -18,6 +18,8 @@
 [sbe-market-data-streams_CN.md](./sbe-market-data-streams_CN.md)|SBE 市场数据流
 [user-data-stream_CN.md](./user-data-stream_CN.md)     | 现货用户数据流接口的描述
 [sbe_schemas](./sbe/schemas/) | 现货API的简单二进制编码 (SBE)模式 (Schema)
+[testnet](./testnet) | 仅在现货测试网中可用的 API 文档
+[demo-mode](./demo-mode) | 关于模拟交易的描述
 &#x0020; |
 [Margin Trading](https://developers.binance.com/docs/zh-CN/margin_trading/Introduction) | 关于杠杆交易的描述
 [Derivative UM Futures](https://developers.binance.com/docs/zh-CN/derivatives/usds-margined-futures/general-info) | 关于U本位合约相关接口的描述 (`/fapi`)
@@ -49,16 +51,19 @@
 
 名称 | 描述
 ------------ | ------------
+[api_key_types](./faqs/api_key_types_CN.md) | API 密钥类型
 [spot_glossary_CN](./faqs/spot_glossary_CN.md) | 现货交易 API 术语表
 [commission_faq_CN](./faqs/commission_faq_CN.md) | 解释 API 上所使用的佣金计算方式
 [trailing_stop_faq_CN](./faqs/trailing-stop-faq_CN.md)   | 追踪止盈止损订单(Trailing Stop)详细信息和常见问题
 [stp_faq_CN](./faqs/stp_faq_CN.md) | 关于 Self Trade Prevention (STP) 的详细信息
 [market_orders_faq_CN](./faqs/market_orders_faq_CN.md)| 关于市价单行为的详细信息
 [market_data_only_CN](./faqs/market_data_only_CN.md) | 仅提供市场数据的 API 和 WebSocket Streams
-[sor_faq_CN](./faqs/sor_faq_CN.md) | 智能指令路由 (SOR)
+[sor_faq_CN](./faqs/sor_faq_CN.md) | 智能订单路由 (SOR)
 [order_amend_keep_priority_CN](./faqs/order_amend_keep_priority_CN.md)| 关于修改订单并保留其优先级的详细信息
+[pegged_orders](./faqs/pegged_orders_CN.md) |  关于挂钩订单的详细信息
 [order_count_decrement_CN](./faqs/order_count_decrement_CN.md) | 现货下单频率限制的更新
 [sbe_faq_CN](./faqs/sbe_faq_CN.md) | 关于在 API 上实施简单二进制编码 (SBE) 的信息
+[price_range_execution_rules_CN](./faqs/price_range_execution_rules_CN.md)| 价格区间执行规则
 
 ### 更新日志
 
