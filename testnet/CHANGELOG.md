@@ -1,9 +1,20 @@
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-11-24**
+**Last Updated: 2026-12-02**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-02
+
+#### Data reset
+
+* All data on the Spot Test Network will be deleted today according to the periodic reset procedure.
+See [General Info](general-info.md#all-my-data-has-disappeared-what-happened)
+for more details.
+* During the maintenance, [`quoteNotionalLimit`](../faqs/quoteNotionalLimit.md) will be enabled for all symbols.
+
+---
 
 ### 2026-11-24
 
