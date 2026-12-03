@@ -2,7 +2,15 @@
 
 # 更新日志
 
-**最近更新：2026-11-30**
+**最近更新：2026-12-03**
+
+### 2026-12-03
+
+- 文档更正：`aboveIcebergQty` 和 `belowIcebergQty` 的类型为 `DECIMAL`，此前文档误写为 `LONG`。API 行为没有变化。此更正影响以下请求：
+  - REST API：[`POST /api/v3/orderList/oco`](rest-api_CN.md#new-order-list---oco-trade)
+  - WebSocket API：[`orderList.place.oco`](web-socket-api_CN.md#place-new-order-list---oco-trade)
+
+---
 
 ### 2026-11-30
 

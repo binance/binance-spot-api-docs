@@ -1,9 +1,18 @@
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-02**
+**Last Updated: 2026-12-03**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-03
+
+- Documentation correction: `aboveIcebergQty` and `belowIcebergQty` are `DECIMAL`. They were
+  previously documented as `LONG`. API behavior is unchanged. This affects the following requests:
+  - REST API: [`POST /api/v3/orderList/oco`](rest-api.md#new-order-list---oco-trade)
+  - WebSocket API: [`orderList.place.oco`](web-socket-api.md#place-new-order-list---oco-trade)
+
+---
 
 ### 2026-12-02
 

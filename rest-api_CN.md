@@ -3279,7 +3279,7 @@ side | ENUM | YES |
 quantity | DECIMAL | YES | 两个订单的数量。
 aboveType | ENUM | YES |
 aboveClientOrderId | STRING | NO | 上方订单的唯一ID。 如果未发送则自动生成。
-aboveIcebergQty | LONG | NO | 请注意，只有当 `aboveTimeInForce` 为 `GTC` 时才能使用。
+aboveIcebergQty | DECIMAL | NO | 请注意，只有当 `aboveTimeInForce` 为 `GTC` 时才能使用。
 abovePrice | DECIMAL | NO | 当 `aboveType` 是 `STOP_LOSS_LIMIT`, `LIMIT_MAKER` 或 `TAKE_PROFIT_LIMIT` 时，可用以指定限价。
 aboveStopPrice | DECIMAL | NO | 如果 `aboveType` 是 `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT` 或 `TAKE_PROFIT_LIMIT` 才能使用。 必须指定 `aboveStopPrice` 或 `aboveTrailingDelta` 或两者。
 aboveTrailingDelta | LONG | NO | 请看 [追踪止盈止损(Trailing Stop)订单常见问题](faqs/trailing-stop-faq_CN.md)
@@ -3291,7 +3291,7 @@ abovePegOffsetType | ENUM | NO |
 abovePegOffsetValue | INT | NO |
 belowType | ENUM | YES | 支持值：`STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`。
 belowClientOrderId | STRING | NO | 下方订单的唯一ID。 如果未发送则自动生成。
-belowIcebergQty | LONG | NO | 请注意，只有当 `belowTimeInForce` 为 `GTC` 时才能使用。
+belowIcebergQty | DECIMAL | NO | 请注意，只有当 `belowTimeInForce` 为 `GTC` 时才能使用。
 belowPrice | DECIMAL | NO | 当 `belowType` 是 `STOP_LOSS_LIMIT`, `LIMIT_MAKER` 或 `TAKE_PROFIT_LIMIT` 时，可用以指定限价。
 belowStopPrice | DECIMAL | NO | 如果 `belowType` 是 `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT` 或 `TAKE_PROFIT_LIMIT` 才能使用。 必须指定 `belowStopPrice` 或 `belowTrailingDelta` 或两者。
 belowTrailingDelta | LONG | NO | 请看 [追踪止盈止损(Trailing Stop)订单常见问题](faqs/trailing-stop-faq_CN.md)

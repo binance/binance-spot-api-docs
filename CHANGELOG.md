@@ -1,6 +1,15 @@
 # CHANGELOG for Binance's API
 
-**Last Updated: 2026-11-30**
+**Last Updated: 2026-12-03**
+
+### 2026-12-03
+
+- Documentation correction: `aboveIcebergQty` and `belowIcebergQty` are `DECIMAL`. They were
+  previously documented as `LONG`. API behavior is unchanged. This affects the following requests:
+  - REST API: [`POST /api/v3/orderList/oco`](rest-api.md#new-order-list---oco-trade)
+  - WebSocket API: [`orderList.place.oco`](web-socket-api.md#place-new-order-list---oco-trade)
+
+---
 
 ### 2026-11-30
 

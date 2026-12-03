@@ -3342,7 +3342,7 @@ side | ENUM | YES |
 quantity | DECIMAL | YES | Quantity for both orders of the order list.
 aboveType | ENUM | YES |
 aboveClientOrderId | STRING | NO | Arbitrary unique ID among open orders for the above order. Automatically generated if not sent.
-aboveIcebergQty | LONG | NO | Note that this can only be used if `aboveTimeInForce` is `GTC`.
+aboveIcebergQty | DECIMAL | NO | Note that this can only be used if `aboveTimeInForce` is `GTC`.
 abovePrice | DECIMAL | NO | Can be used if `aboveType` is `STOP_LOSS_LIMIT`, `LIMIT_MAKER`, or `TAKE_PROFIT_LIMIT` to specify the limit price.
 aboveStopPrice | DECIMAL | NO | Can be used if `aboveType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`. Either `aboveStopPrice` or `aboveTrailingDelta` or both, must be specified.
 aboveTrailingDelta | LONG | NO | See [Trailing Stop order FAQ](faqs/trailing-stop-faq.md)
@@ -3354,7 +3354,7 @@ abovePegOffsetType | ENUM | NO |
 abovePegOffsetValue | INT | NO |
 belowType | ENUM | YES | Supported values: `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`
 belowClientOrderId | STRING | NO | Arbitrary unique ID among open orders for the below order. Automatically generated if not sent.
-belowIcebergQty | LONG | NO | Note that this can only be used if `belowTimeInForce` is `GTC`.
+belowIcebergQty | DECIMAL | NO | Note that this can only be used if `belowTimeInForce` is `GTC`.
 belowPrice | DECIMAL | NO | Can be used if `belowType` is `STOP_LOSS_LIMIT`, `LIMIT_MAKER`, or `TAKE_PROFIT_LIMIT` to specify the limit price.
 belowStopPrice | DECIMAL | NO | Can be used if `belowType` is `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`. Either `belowStopPrice` or `belowTrailingDelta` or both, must be specified.
 belowTrailingDelta | LONG | NO | See [Trailing Stop order FAQ](faqs/trailing-stop-faq.md)
