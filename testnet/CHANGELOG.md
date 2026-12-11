@@ -7,7 +7,7 @@ This is not always synced with the live exchange.
 
 ### 2026-12-11
 
-The following will occur on **2026-12-11 at approximately 10:00 UTC**.
+The following will occur **today at approximately 10:00 UTC**.
 
 - The update speed of the below SBE Market Data Streams will be changed **from 20ms to 10ms**:
   - SBE Market Data Streams:
