@@ -1,7 +1,7 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
-- [Filters](#filters)
+- [Filters](#filters) flap
   - [Symbol filters](#symbol-filters)
     - [PRICE_FILTER](#price_filter)
     - [PERCENT_PRICE](#percent_price)
