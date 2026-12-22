@@ -1,9 +1,47 @@
 # CHANGELOG for Binance SPOT Testnet
 
-**Last Updated: 2026-12-11**
+**Last Updated: 2026-12-22**
 
 **Note:** All features here will only apply to the [SPOT Testnet](https://testnet.binance.vision/).
 This is not always synced with the live exchange.
+
+### 2026-12-22
+
+The following will occur on **<PLACEHOLDER CHANGE DATE> at approximately <PLACEHOLDER TIME>**.
+
+- The supported TLS versions and cipher suites will change for the following APIs:
+  - [REST API](general-info.md#rest-api)
+  - [WebSocket API](general-info.md#websocket-api)
+  - [WebSocket Streams](general-info.md#websocket-streams)
+  - [SBE WebSocket Streams](general-info.md#sbe-websocket-streams)
+  - FIX API: [Order Entry](general-info.md#fix-order-entry-oe),
+    [Drop Copy](general-info.md#fix-drop-copy-dc), [Market Data](general-info.md#fix-market-data-md)
+- Supported TLS versions:
+  - TLS 1.2
+  - TLS 1.3
+- Supported key exchange groups:
+  - `X25519MLKEM768`,
+  - `SecP256r1MLKEM768`,
+  - `SecP384r1MLKEM1024`,
+  - `x25519`
+  - `secp256r1`
+  - `secp384r1`
+  - `secp521r1`
+- Supported cipher suites:
+  - TLS 1.2
+    - `ECDHE-ECDSA-AES128-GCM-SHA256`
+    - `ECDHE-RSA-AES128-GCM-SHA256`
+    - `ECDHE-ECDSA-AES256-GCM-SHA384`
+    - `ECDHE-RSA-AES256-GCM-SHA384`
+  - TLS 1.3
+    - `TLS_AES_128_GCM_SHA256`
+    - `TLS_AES_256_GCM_SHA384`
+    - `TLS_CHACHA20_POLY1305_SHA256`
+- **TLS 1.0 and TLS 1.1 will no longer be supported**, nor will TLS 1.2 cipher suites not listed
+  above. Old clients may need to upgrade to a more modern TLS library to continue accessing APIs.
+- Existing connections may be disconnected during the change. Please reconnect.
+
+---
 
 ### 2026-12-11
 
