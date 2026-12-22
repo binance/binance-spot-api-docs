@@ -7,7 +7,7 @@ This is not always synced with the live exchange.
 
 ### 2026-12-22
 
-The following will occur on **<PLACEHOLDER CHANGE DATE> at approximately <PLACEHOLDER TIME>**.
+The following will occur on **2026-12-22 at approximately 10:00 UTC**.
 
 - The supported TLS versions and cipher suites will change for the following APIs:
   - [REST API](general-info.md#rest-api)
